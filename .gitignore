@@ -1,0 +1,11 @@
+/tmp/
+__pycache__/
+*.pyc
+.env*
+*.db*
+/output/*
+!/output/模拟作业.png
+!/output/模拟订正.png
+!/output/家长试用.html
+!/output/李涉川家庭教育skill.txt
+!/output/lsc-education.zip

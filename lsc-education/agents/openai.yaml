@@ -1,0 +1,6 @@
+interface:
+  display_name: "李涉川家庭教育skill"
+  short_description: "发来作业、试卷或孩子的问题，自动选择合适的辅导方式，拿不准时只追问一句"
+  default_prompt: "请用 $lsc-education 结合这次发的内容和前文，直接帮我处理。还缺关键信息时，只问我一个具体问题。"
+policy:
+  allow_implicit_invocation: true

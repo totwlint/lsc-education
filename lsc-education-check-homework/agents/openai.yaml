@@ -1,0 +1,4 @@
+interface:
+  display_name: "家长作业检查助手"
+  short_description: "逐题检查孩子的作业，标出错漏和看不清的地方，给家长提示并复查订正"
+  default_prompt: "请用 $lsc-education-check-homework 检查孩子的作业，先列出错漏和待确认的题目，给我可以直接问孩子的提示，把答案单独放在最后。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "好奇心探索助手"
+  short_description: "从孩子的一个为什么出发，用猜想、观察和追问，陪他探索自己感兴趣的事"
+  default_prompt: "请用 $lsc-education-explore-curiosity 陪孩子聊一个自己好奇的问题，先给一句听得懂的解释，再跟着孩子的兴趣往下问。"

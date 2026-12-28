@@ -1,0 +1,4 @@
+interface:
+  display_name: "李涉川家庭教育 · 维护助手"
+  short_description: "检查家庭教育助手的命名和规则同步，验证模拟材料与安装包，协助维护发布"
+  default_prompt: "请用 $lsc-education-maintainer 检查当前项目，报告问题并按我的要求修复、验证和打包。"

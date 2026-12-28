@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>李涉川家庭教育skill · 统一入口</title>
+<style>
+:root{--green:#145849;--dark:#123e35;--ink:#172f29;--sub:#536963;--line:#d9e2db;--paper:#f7f7ef;--gold:#ffce70;--sand:#fff4d9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei UI","Noto Sans SC",system-ui,sans-serif;background:var(--paper);font-size:16px;line-height:1.65}
+main{max-width:1050px;margin:auto;padding:40px 34px 24px}
+button,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:none;background:transparent;transition:background .16s,color .16s}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #bc6200;outline-offset:3px}
+button:active{transform:translateY(1px)}
+header,.mark,footer,.head,.copy{display:flex;align-items:center}
+header,footer,.head{justify-content:space-between;gap:14px}
+.mark{gap:9px;font-size:17px;font-weight:750;letter-spacing:.6px}
+.pill{font-size:13px;padding:3px 10px;color:#26574c;border:1px solid #b9cdbe;border-radius:99px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.35;margin:32px 0 10px;letter-spacing:-1px;color:var(--dark)}
+.ink{background:linear-gradient(0deg,#ffe39e 0 25%,transparent 25%)}
+.lead,footer,.sub{color:var(--sub)}
+.wrap{display:grid;grid-template-columns:31% minmax(0,1fr);gap:24px;align-items:start;margin:28px 0 20px}
+nav{display:grid;gap:12px}
+.pick{padding:19px 16px;display:grid;grid-template-columns:46px 1fr;align-items:center;gap:13px;text-align:left;border-radius:17px;border:1px solid var(--line);background:white}
+.pick[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.pick:not([aria-pressed=true]):hover{border-color:var(--green);background:#fcfffa}
+.icon{display:grid;place-items:center;background:var(--color);color:var(--ink);border-radius:14px;width:46px;height:46px}
+.pick b,.pick small{display:block}
+.pick b{font-size:18px;line-height:1.5}
+.pick small{font-size:13px;margin-top:3px;color:var(--sub)}
+.pick[aria-pressed=true] small{color:#def4ea}
+article{background:white;box-shadow:0 6px 20px #314a3610;border-radius:22px;border:1px solid var(--line);padding:26px 28px;min-width:0}
+.start{margin:22px 0 20px}
+.start p{color:var(--sub);font-size:15px;margin-top:12px}
+.start strong{color:var(--green)}
+.start .copy{font-size:18px;min-height:58px}
+#examples>summary{font-size:16px;padding:16px 0}
+#examples .wrap{margin-top:10px}
+#examples article{font-size:16px;color:var(--ink)}
+#examples .pick:not([aria-pressed=true]){color:var(--ink)}
+#examples .copy{background:#e7f3e9;color:var(--green)}
+#status{text-align:center}
+#status.done{font-weight:700;color:var(--green)}
+h2{margin-top:0;line-height:1.45;font-size:23px}
+#sampleBox{background:#f6f8f4;border-radius:14px;margin:14px 0 19px;padding:15px 18px;border:1px solid #ebeee6}
+#sample{overflow:auto;max-height:10.8em;white-space:pre-wrap;line-height:1.8;font-size:15px}
+#sample.expanded{max-height:none}
+#expand{color:var(--green);font-weight:600;font-size:14px;padding:8px 0 0;min-height:36px}
+.copy{justify-content:center;gap:10px;font-weight:700;color:#152b25;background:var(--gold);border-radius:12px;min-height:52px;width:100%;padding:10px}
+.copy:hover{background:#ffc152}
+#info{font-size:13px;margin:9px 0 0;text-align:center}
+#info.done{font-weight:700;color:var(--green)}
+details{font-size:14px;color:var(--sub)}
+summary{padding:8px 0;color:var(--green);font-weight:600}
+textarea{padding:10px;font-size:16px;line-height:1.6;background:white;border:1px solid #99b1a5;color:var(--ink);border-radius:12px;width:100%;resize:vertical}
+#again{padding-top:14px;margin-top:14px;border-top:1px dashed #ced9d0;font-size:14px}
+.head b{font-size:14px;color:var(--green)}
+#follow{font-size:14px;min-height:36px;color:var(--green);padding:4px 12px;border-radius:10px;background:#e7f3e9}
+#follow:hover{background:#d4eada}
+#second{margin-top:5px;white-space:pre-wrap}
+#full{margin-top:8px}
+.note{background:var(--sand);padding:14px 20px;font-size:14px;color:#64502b;border-radius:14px}
+footer{margin:16px 2px;font-size:13px;align-items:baseline}
+#license{max-width:100%}
+#license pre{white-space:pre-wrap;overflow:auto;max-height:300px;font:12px/1.6 monospace;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:830px){
+ main{max-width:690px;padding:25px 22px}
+ .wrap{grid-template-columns:1fr;gap:18px}
+ nav{grid-template-columns:1fr 1fr;gap:10px}
+ .pick{padding:14px 12px;gap:9px}
+ h1{margin-top:24px}
+}
+@media(max-width:540px){
+ main{padding:17px 14px}
+ header .mark{font-size:15px}.pill{font-size:12px}
+ h1{font-size:clamp(23px,6.4vw,30px);letter-spacing:-.5px;margin:20px 0 8px}
+ .lead{font-size:14px}
+ .wrap{margin:19px 0 14px;gap:14px}
+ .pick{padding:12px 8px;display:flex;border-radius:14px;gap:8px;justify-content:center}
+ .pick small{display:none}
+ .pick b{font-size:15px}
+ .icon{height:34px;width:34px;border-radius:10px}.icon svg{width:23px}
+ article{padding:16px;border-radius:17px}
+ h2{font-size:19px}
+ #sampleBox{margin:12px 0 14px;padding:12px 13px}
+ #sample{font-size:14px;max-height:9em}
+ .start{margin:16px 0}.start p{font-size:14px}
+ #again{padding-top:9px;margin-top:10px}
+ .note{font-size:13px;padding:12px 14px}
+ footer{flex-wrap:wrap;gap:4px}
+}
+@media(max-width:350px){.icon{display:none}.copy{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="mark">
+    <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" fill="none"><rect x="1" y="1" width="38" height="38" rx="12" fill="#145849"/><path d="M8 13Q13 11 20 16Q27 11 32 13V29Q26 27 20 31Q14 27 8 29Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M20 17V30" stroke="white" stroke-width="2"/><path d="M20 5L21.8 8.3L25 10L21.8 11.6L20 15L18.4 11.6L15 10L18.4 8.3Z" fill="#ffce70"/></svg>
+    李涉川家庭教育skill
+  </div>
+  <span class="pill">免费开源</span>
+</header>
+<h1>复制一次，接下来<span class="ink">直接发题</span></h1>
+<p class="lead">在同一个 AI 对话里发作业、试卷或孩子的问题。助手会自动判断怎么帮，拿不准时只追问一句。</p>
+<noscript>请用浏览器打开此页并启用 JavaScript。也可以复制压缩包内「李涉川家庭教育skill.txt」的全文。</noscript>
+<article class="start">
+  <button class="copy" id="start">复制李涉川家庭教育skill</button>
+  <p id="status" role="status" aria-live="polite">复制后粘贴到常用 AI 的新对话里，和题目一起发，或先发指令。</p>
+  <details id="entryFull">
+    <summary>查看完整指令或手动复制</summary>
+    <textarea id="entry" readonly rows="8" aria-label="李涉川家庭教育skill统一指令"></textarea>
+  </details>
+  <p><strong>接着聊就行</strong>　比如先发一张作业照片，等它检查后再说「第 3 题换个问法，让孩子试试」。换了新对话，再粘贴一次。</p>
+</article>
+<p class="note"><b>给家长的小提醒</b>　这个页面只负责复制文字，不接收作业。发给 AI 前请遮住姓名、校名、学号和二维码。请陪孩子一起使用，重要结论请对照原题核实。</p>
+<details id="examples">
+<summary>没有现成的题目？用模拟材料试试看</summary>
+<p>先把上方的助手发到 AI 对话里，再任选一份模拟材料，粘贴到同一个对话里。</p>
+<div class="wrap">
+<nav aria-label="选择模拟材料" id="choices"></nav>
+<article>
+  <h2 id="headline"></h2>
+  <div id="sampleBox">
+    <div id="sample" tabindex="0"></div>
+    <button id="expand" aria-controls="sample" aria-expanded="false" hidden>展开全部材料 ↓</button>
+  </div>
+  <button class="copy" id="copy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5Q15 3 13 3H6Q3 3 3 6V13Q3 15 5 15"/></svg><span id="label"></span></button>
+  <p id="info" class="sub" role="status" aria-live="polite"></p>
+  <details id="full">
+    <summary id="view">查看或手动复制材料</summary>
+    <textarea id="source" readonly rows="8" aria-label="要复制的文字"></textarea>
+  </details>
+  <div id="again">
+    <div class="head"><b>收到回复后，可以接着说</b><button id="follow">复制下一句</button></div>
+    <p id="second"></p>
+  </div>
+</article>
+</div>
+</details>
+<footer><span>李涉川家庭教育skill · 02 版</span><details id="license"><summary>GPL-3.0-only 开源许可</summary><p>Copyright © 2026 亲子学习助手贡献者。可按 GNU GPL 第 3 版使用、修改和分发。本项目不提供担保。</p><pre lang="en">@@LICENSE@@</pre></details></footer>
+</main>
+<script id="data" type="application/json">@@CARDS@@</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const {cards,prompt:entryText} = JSON.parse(get('data').textContent);
+get('entry').value = entryText;
+const drawings = [
+  ['#c7e9d6','<rect x="6" y="5" width="20" height="23" rx="4"/><path d="M10 16l4 4 8-9M12 4v3m8-3v3"/>'],
+  ['#fcdcaa','<path d="M5 5v21h23M11 21v-6m6 6V9m6 12V5"/>'],
+  ['#dfdaf8','<path d="M5 10h18l-4-4m4 4-4 4M27 22H9l4-4m-4 4 4 4"/>'],
+  ['#fad4bd','<path d="M12 24h8m-7 4h6M12 20c0-3-4-4-4-9a8 8 0 0116 0c0 5-4 6-4 9zM16 19v-6m-3-2 3 2 3-2"/>']
+];
+let index = 0, revision = 0;
+const buttons = cards.map((card,i) => {
+  const button = document.createElement('button');
+  button.className = 'pick';
+  button.style.setProperty('--color', drawings[i][0]);
+  button.innerHTML = '<span class="icon"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1">'+drawings[i][1]+'</svg></span><span><b></b><small></small></span>';
+  button.querySelector('b').textContent = card.name;
+  button.querySelector('small').textContent = card.line;
+  button.onclick = () => { index = i; render(); };
+  get('choices').append(button);
+  return button;
+});
+function feedback(message, ok=false, target='info') {
+  get(target).textContent = message;
+  get(target).classList.toggle('done',ok);
+}
+function render() {
+  revision++;
+  const card = cards[index];
+  buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
+  get('headline').textContent = card.title;
+  get('sample').textContent = card.example;
+  toggleSample(false);
+  get('second').textContent = card.next;
+  get('label').textContent = '复制这份模拟材料';
+  get('full').open = false;
+  get('view').textContent = '查看或手动复制材料';
+  get('source').value = card.example;
+  feedback(card.tip);
+}
+function toggleSample(expanded) {
+  const sample = get('sample'), button = get('expand');
+  sample.classList.toggle('expanded',expanded);
+  sample.scrollTop = 0;
+  button.textContent = expanded ? '收起材料 ↑' : '展开全部材料 ↓';
+  button.setAttribute('aria-expanded',String(expanded));
+  button.hidden = !expanded && sample.scrollHeight <= sample.clientHeight + 1;
+}
+get('expand').onclick = () => toggleSample(!get('sample').classList.contains('expanded'));
+window.addEventListener('resize',() => {
+  if (!get('sample').classList.contains('expanded')) {
+    get('expand').hidden = get('sample').scrollHeight <= get('sample').clientHeight + 1;
+  }
+});
+async function copy(action) {
+  const entry = action==='entry', next = action==='next';
+  const card = cards[index];
+  const value = entry ? entryText : next ? card.next : card.example;
+  const before = ++revision;
+  const area = get(entry ? 'entry' : 'source');
+  const box = get(entry ? 'entryFull' : 'full');
+  const status = entry ? 'status' : 'info';
+  area.value = value;
+  if(!entry)get('view').textContent = next ? '查看或手动复制下一句' : '查看或手动复制材料';
+  const success = entry ? '已复制，请粘贴到常用 AI 的新对话并发送。' : '已复制，回到刚才的 AI 对话继续。';
+  try{
+    await navigator.clipboard.writeText(value);
+    if(before===revision)feedback(success,true,status);
+  }catch(_){
+    if(before!==revision)return;
+    const open = box.open;
+    box.open = true;
+    area.focus();
+    area.select();
+    area.setSelectionRange(0,value.length);
+    let copied = false;
+    try{copied = document.execCommand('copy');}catch(_){}
+    if(copied){
+      feedback(success,true,status);
+      box.open = open;
+    }else{
+      feedback('请长按下框选择「全选 → 复制」，或按 Ctrl+C。',false,status);
+      area.scrollIntoView({block:'nearest'});
+    }
+  }
+}
+get('start').onclick = () => copy('entry');
+get('copy').onclick = () => copy('example');
+get('follow').onclick = () => copy('next');
+get('examples').ontoggle = () => { if(get('examples').open) render(); };
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "举一反三助手"
+  short_description: "围绕一道原题，每次出一道新题，让孩子换情境再试、反过来讲给你听"
+  default_prompt: "请用 $lsc-education-practice-variants 带孩子练这道题。一次只问一题，先不说答案，最后请孩子讲给你听。"
