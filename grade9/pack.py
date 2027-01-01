@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / 'output' / 'grade9-release'
+OUT = HERE.parent / 'output' / 'grade9-release' / 'grade9-v0.2.0'
 STUDENT = ('01-初三全科学伴.txt', '03-一条消息启动.txt', '04-广州初三随身资料.txt')
 PARENT = '02-家长带练与试用说明.txt'
 

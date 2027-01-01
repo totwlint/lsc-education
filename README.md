@@ -1,12 +1,12 @@
 # 李涉川家庭教育skill
 
-## 广州初三全科学伴
+## 广州初三全科学伴 0.2.0
 
-[下载学生包（无参考答案）](https://github.com/totwlint/lsc-education/releases/download/grade9-v0.1.0/grade9-student.zip) · [下载家长包（含带练提示和参考答案）](https://github.com/totwlint/lsc-education/releases/download/grade9-v0.1.0/grade9-family.zip) · [手机直接复制短指令](grade9/student/03-一条消息启动.txt)
+[下载学生包（无参考答案）](https://github.com/totwlint/lsc-education/releases/download/grade9-v0.2.0/grade9-student.zip) · [下载家长包（含带练提示和参考答案）](https://github.com/totwlint/lsc-education/releases/download/grade9-v0.2.0/grade9-family.zip) · [手机直接复制短指令](grade9/student/03-一条消息启动.txt)
 
-解压后把 **01** 发到适龄、可用的 AI 新对话，想用广州分科资料时一起附上 **04**。发送“请按 01 陪我学，一次一问，先从花车题开始”。家长可单独用 **02** 离线带练。
+解压后把 **01** 发到适龄、可用的 AI 新对话，想用广州分科资料时一起附上 **04**。发送“请按 01 陪我学，先看我的做法，帮我找出这道题在哪里丢分”。家长可单独用 **02** 离线带练。
 
-12 科共 50 个原创任务。支持换科、提示、订正和同类加练。[使用说明和资料范围](grade9/README.md)
+按失分原因和可用时间调整学习计划。04 提供 12 科共 50 道可选例题。学生包可直接配合 AI 对话，开发者可单独使用本地代码。[使用说明和资料范围](grade9/README.md) · [学习计划与练习代码](school-agent/adaptive-guide.md)
 
 ## 通用亲子学习助手
 
