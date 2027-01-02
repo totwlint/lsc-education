@@ -1,0 +1,84 @@
+{
+  "area": "番禺区",
+  "year": 2026,
+  "field": "积分入学2026年预计划",
+  "rows": 119,
+  "original": "https://www.panyu.gov.cn/attachment/8/8034/8034569/10854276.xls",
+  "replacement": "https://www.panyu.gov.cn/attachment/8/8035/8035552/10854277.xls",
+  "old_sum": 5080,
+  "new_sum": 5080,
+  "changes": [
+    {
+      "stage": "小学",
+      "school": "石楼镇莲花山小学",
+      "old_row": 56,
+      "new_row": 56,
+      "old": 82,
+      "adjusted": 97,
+      "delta": 15
+    },
+    {
+      "stage": "小学",
+      "school": "石楼镇联围小学",
+      "old_row": 57,
+      "new_row": 57,
+      "old": 60,
+      "adjusted": 65,
+      "delta": 5
+    },
+    {
+      "stage": "初中",
+      "school": "南村侨联中学",
+      "old_row": 109,
+      "new_row": 109,
+      "old": 135,
+      "adjusted": 146,
+      "delta": 11
+    },
+    {
+      "stage": "初中",
+      "school": "石楼镇第二中学",
+      "old_row": 114,
+      "new_row": 114,
+      "old": 75,
+      "adjusted": 80,
+      "delta": 5
+    },
+    {
+      "stage": "初中",
+      "school": "石楼镇莲花山中学",
+      "old_row": 115,
+      "new_row": 115,
+      "old": 155,
+      "adjusted": 180,
+      "delta": 25
+    },
+    {
+      "stage": "初中",
+      "school": "石楼镇海鸥学校（初中）",
+      "old_row": 116,
+      "new_row": 116,
+      "old": 90,
+      "adjusted": 9,
+      "delta": -81
+    },
+    {
+      "stage": "初中",
+      "school": "石碁中学",
+      "old_row": 118,
+      "new_row": 118,
+      "old": 60,
+      "adjusted": 70,
+      "delta": 10
+    },
+    {
+      "stage": "初中",
+      "school": "育龙中学",
+      "old_row": 119,
+      "new_row": 119,
+      "old": 180,
+      "adjusted": 190,
+      "delta": 10
+    }
+  ]
+}

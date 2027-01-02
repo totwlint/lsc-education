@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { listTopics, createQuestion, getHint, checkAnswer, nextQuestion } from './practice.mjs';
@@ -33,6 +34,44 @@ test('九年级十二科默认题，按题意独立核对答案', () => {
   assert.equal(letters.size, 3);
   for (let grade = 1; grade <= 9; grade++) {
     for (const subject of ['数学','语文','英语']) assert.equal(createQuestion({grade,subject}).subject,subject);
+  }
+});
+
+test('扩容后的七个初三题型，多起点连续8题的去选项题干都不同',()=>{
+  const topics=['reading','en-passive','participation','fairness','composition','ecology','atoms'];
+  for(const topic of topics)for(const difficulty of [1,2,3])for(const seed of [0,1,5,8,11,14,23]){
+    let q=createQuestion({grade:9,topic,difficulty,seed});
+    const stems=new Set();
+    for(let i=0;i<8;i++){
+      assert.match(q.id,/^p2:/);
+      const stem=q.prompt.split('\nA. ')[0].replace(/\s+/g,'');
+      assert(!stems.has(stem),'重复题干 '+q.id);
+      stems.add(stem);
+      q=nextQuestion(q);
+    }
+  }
+});
+
+test('扩容前的231个 p1 题目，公开对象、提示和判分字节摘要不变',()=>{
+  // Recorded from the previous local generator before editing the seven banks.
+  const recorded={
+    'reading':'207db34bdbc296a51c19026d9118b026cc56f3a3e04a6a4ab77366e5db4e1855',
+    'en-passive':'550d4108a03c15fef3c760033af9ef4ad2c7fa854b0569f8b6bc398b35eef039',
+    'participation':'311990af7c819e541a6a1f83a3a3ac543299eb45f477e3fbce177ef55330191e',
+    'fairness':'009535ba2be9434b692c081f220e1b6c1264e259dc4a85b1fbf1359b80d4c56c',
+    'composition':'b917eef5129bf4e8885e30a94f75f99fd310fc6959fa572354341309f3b4fbf1',
+    'ecology':'1766b49c0e14554bd41d0467673ad9b1c2f3bbfed87bdbb93467a05f041cfe9a',
+    'atoms':'ef88e87732272fd766797631e88e67de578bd60a9b3ac380f31d606952a7b835'
+  };
+  for(const [topic,digest] of Object.entries(recorded)){
+    const hash=createHash('sha256');
+    for(const difficulty of [1,2,3])for(const seed of [0,1,5,6,7,8,9,10,11,42,2147483647]){
+      const id='p1:9:'+topic+':'+difficulty+':'+seed;
+      const q=createQuestion({grade:9,topic,difficulty,seed,id});
+      const feedback=['A','B','C','1','2','3','4','5','6','10','15'].map(value=>checkAnswer(q,value));
+      hash.update(JSON.stringify([q,getHint(q,1),getHint(q,2),feedback]));
+    }
+    assert.equal(hash.digest('hex'),digest,topic);
   }
 });
 

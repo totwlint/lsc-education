@@ -36,11 +36,66 @@ const readingExtension = [
   ['把“他把今天的水线画在了新的一页上”改成“他合上笔记走了”，原文哪层意思最受影响？','两代人的观察通过同一个动作延续','桥边的刻度线在雨后重新露出来','桥下水位曾有明显变化']
 ];
 
+// These additional passages are for grades 7–9. Each asks for a different
+// kind of evidence at the three levels. Keep legacy story indices unchanged.
+const closeReading = [
+  ['图书角把午休借书的时间从二十分钟延长到三十分钟。上周借出九十本书，本周借出一百二十本。登记员把“借书的同学多了”改成了“借出的书多了”。',
+    ['哪个数字直接支持修改后的说法？','两周借出量从九十本增至一百二十本','借书时长多了十分钟','两次记录相隔一周'],
+    ['原来的表述有什么问题？','一个人可能借多本，借出量不能直接代表人数','一百二十本比九十本少','借书时间和借书人数是同一个指标'],
+    ['要检验原来的说法，最应补充哪项记录？','每周去重后的借书人数','每天借出的图书类别','两周的平均排队时间']],
+  ['剧场要拆旧幕布。裁缝沿着布边慢慢拆线，几次走到磨破的地方都停一停。次日，孩子们领到一只只布袋，每只袋口都留着一小段金边，和旧幕布上的一样。',
+    ['哪处细节把布袋和旧幕布联系起来？','袋口留下的金边','裁缝拆线的速度','孩子领袋子的时间'],
+    ['从拆线时的停顿和结尾的金边，最能看出什么？','裁缝珍惜旧物，制作时用心保留它的特点','裁缝一直没有想好如何拆线','孩子们事先商定了布袋的颜色'],
+    ['若结尾只写“孩子们领到了布袋”，哪一层联系最容易丢失？','旧舞台的印记随布袋留在孩子身边','拆线发生在领取布袋之前','剧场已经决定更换旧幕布']],
+  ['展览说明写着“这条街一直没有变”。两张同一街角的照片相隔三十年，老榕树和骑楼都在，路面却从石板换成了沥青。讲解员在“一直”下面画了个问号。',
+    ['讲解员画问号最直接的依据是什么？','路面的材料不同','街角仍有老榕树','两张照片拍的是同一处'],
+    ['哪条新说明最符合照片能支持的范围？','两张照片中，骑楼仍在，路面材料不同','三十年里所有房子都原封不动','街道在拍第二张照片那年才铺沥青'],
+    ['要把路面改造精确到某一年，现有照片还缺什么？','标明该路段改造日期的施工记录','老榕树的树龄测量结果','同一时刻从反方向拍的街景']],
+  ['长跑最后一圈，跑道外的加油声渐渐低了。最后一名经过看台时，刚刚冲过终点的第一名折回来，隔着跑道边线，陪他跑完最后一百米。看台上又响起掌声。',
+    ['哪一处动作最能支持“第一名主动陪伴”的判断？','折回来，隔着边线一起跑','刚刚冲过终点','经过看台'],
+    ['“又响起掌声”与开头的声音变化有什么联系？','由低到响的变化突出了陪跑带来的触动','说明比赛重新计时','说明看台上的人只在意第一名的成绩'],
+    ['哪一条短评既有材料依据，又没有替人物编造想法？','折返陪跑让人看到竞赛中的关照','第一名因为后悔夺冠才折返','最后一名在心里许下了夺冠的誓言']],
+  ['公告说：“周六上午开放修理教室，参加者须提前一天登记。”周五晚上又贴出补充通知：“本周六因检修改在一楼大厅，时间和登记要求不变。”',
+    ['已登记的同学本周六应去哪里？','一楼大厅','原来的修理教室','登记处'],
+    ['依据两张通知，哪一项没有变化？','仍需提前一天登记','仍在原教室集合','今后每周都改到大厅'],
+    ['有人把补充通知改成“周六改在大厅”。删去“本”字最容易带来哪种误解？','将临时调整理解为每个周六都调整','把上午理解为晚上','认为必须在大厅进行登记']],
+  ['小舟在校报上写：“村里的老井已经干了。”采访录音里，村民说的是：“前两天我去打水，桶放到底也没打上来。”编辑把小舟的句子改成了村民的原话。',
+    ['村民亲自观察到了什么？','那次水桶放到底没打上水','老井以后都不会有水','全村所有井都缺水'],
+    ['改用引语的好处是什么？','区分受访者的经历和作者的概括','证明井水已经彻底消失','说明其他村民持相反看法'],
+    ['进一步查证“老井长期无水”，最合适的证据是哪一项？','不同时段连续记录的该井水位','同一段录音的另一份文字稿','另一口井当天的照片']]
+];
+
+function extraPassive(seed, level) {
+  // Each passage supplies its own time reference and agent. Distractors
+  // contrast tense, subject agreement or voice without changing the event.
+  const [context,noun,agent,part,past,plural]=[
+    ['We are getting ready for a play.','The tickets','our class','sold','sold',true],
+    ['The school has a reading club.','The book list','its members','made','made',false],
+    ['Our sports day needs a lot of helpers.','The chairs','the volunteers','moved','moved',true],
+    ['The school puts on a science show.','The hall','a local artist','decorated','decorated',false],
+    ['The school collects used paper.','The boxes','two students','emptied','emptied',true],
+    ['Our town has a flower festival.','The poster','the art club','drawn','drew',false]
+  ][seed%12-6];
+  const then=plural?'were':'was',now=plural?'are':'is';
+  const [sentence,choices]=[
+    [noun+' ____ by '+agent+' last Monday.',[then+' '+part,now+' '+part,past]],
+    ['This is the usual practice now. '+noun+' ____ by '+agent+' each time.',
+      [now+' '+part,(plural?'is':'are')+' '+part,then+' '+part]],
+    ['When I arrived yesterday, the work was done. '+noun+' ____ by '+agent+' before I arrived.',
+      ['had already been '+part,'had already '+part,'will be '+part]]
+  ][level-1];
+  return select(seed,'根据上下文选出恰当的一项。'+context+' '+sentence,choices,
+    ['哪句话或哪个短语交代了动作发生的时间？',level===3?
+      '先后发生的两个动作里，哪个更早？再分清执行者和承受者。':
+      '看 by 后面的执行者，检查主语是单数还是复数。'],
+    '把所选形式放回原句，核对动作的时间和执行者。');
+}
+
 const characters = [
   ['蓝蓝的（　）空','天','大','太'],['阳光照在（　）面上，水波闪闪。','河','何','和'],
   ['我用耳朵（　）声音。','听','吃','叫'],['小鸟在树上唱（　）。','歌','哥','个'],
   ['小鱼在水里（　）来游去。','游','油','邮'],['小草从土里长出（　）芽。','新','心','星'],
-  ['我（　）家里读书。','在','再','才'],['明天我们（　）见。','再','在','才'],
+  ['我（　）家里读书。','在','再','才'],['我们挥手说“（　）见”，约好明天一起玩。','再','在','才'],
   ['小猫眨了眨眼（　）。','睛','晴','清'],['河水很（　），能看见水底的石头。','清','情','晴'],
   ['雨停了，天（　）了。','晴','睛','清'],['燕子（　）过河面。','飞','非','风']
 ];
@@ -62,15 +117,25 @@ function passive(seed, level) {
     ['by a different team every year.',[presentBe+' '+part,pastBe+' '+part,presentBe+' '+base]],
     ['by the students before the teacher arrived yesterday.', ['had already been '+part,'had already '+part,'will already be '+part]]
   ][level-1];
-  return select(seed, `选出最合适的一项。${noun} ____ ${ending}`, options,
-    ['先找时间线索，再看主语执行动作还是承受动作。', level === 3 ?
+  const scene = level === 2 ? 'This is how we run our school festival these days. ' : '';
+  return select(seed, `选出最合适的一项。${scene}${noun} ____ ${ending}`, options,
+    [level === 2 ? '联系前一句，判断说的是哪段时间的做法。再看主语和动作的关系。' :
+      '先找时间线索，再看主语执行动作还是承受动作。', level === 3 ?
       '区分两个过去动作的先后，并检查过去完成时中的被动结构。' : '被动语态里要检查 be 动词的时态、主语的单复数和过去分词。'],
     '分别核对时间、语态和动词形式。');
 }
 
-export function languageProblem({ grade, topic, difficulty: level, seed: s }) {
+export function languageProblem({ grade, topic, difficulty: level, seed: s, id }) {
+  const legacy=id?.startsWith('p1:');
   switch (topic) {
     case 'reading': {
+      if (!legacy && grade>=7 && s%12>=6) {
+        const passage=closeReading[s%12-6];
+        const [ask,...choices]=passage[level];
+        return select(s,passage[0]+'\n'+ask,choices,
+          ['先分清材料直接写出的事实和读者补充的推断。','对照原文中的时间、动作或范围，看哪个选项没有超出证据。'],
+          '哪处原文能支持你的理解？再检查一遍说法的范围。');
+      }
       const index = (s + stories.length - 1) % stories.length;
       const row = stories[index];
       const depth = grade >= 7 ? level + 1 : level;
@@ -109,12 +174,14 @@ export function languageProblem({ grade, topic, difficulty: level, seed: s }) {
       ][2*(level-1)+s%2];
       const single = (s + Math.floor(s/2)) % 2 === 0;
       const subject = single ? (s%3 ? 'She' : 'My brother') : (s%3 ? 'We' : 'My friends');
-      return select(s,`选词填空。${subject} ____ ${object} every afternoon.`,
+      const question = single && base === 'read' ?
+        `What does ${subject === 'She' ? 'she' : 'your brother'} do after school these days? ` : '';
+      return select(s,`选词填空。${question}${subject} ____ ${object} every afternoon.`,
         [single ? third : base,single ? base : third,'to '+base],
-        ['找出表示习惯的时间短语。','判断主语是不是第三人称单数，再检查词尾。'],
+        [question ? '先读问句里的时间线索，再看答句描述的习惯。' : '找出表示习惯的时间短语。','判断主语是不是第三人称单数，再检查词尾。'],
         '用主语和动词搭配着读一遍，检查是否要改变动词形式。');
     }
-    case 'en-passive': return passive(s,level);
+    case 'en-passive': return !legacy && s%12>=6 ? extraPassive(s,level) : passive(s,level);
     default: throw new RangeError('暂不支持这个语言题型。');
   }
 }

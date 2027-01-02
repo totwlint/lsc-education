@@ -1,0 +1,2 @@
+# 6.0 优先流程
+先看原答。沿用 assistant.mjs，先用 {"op":"focus","grade":9,"subject":"数学","topic":"二次函数","steps":["通过","审题"]}。steps 只填有依据的步骤，原因可用前提、概念、审题、建模、运算、依据、时间或待辨。多选先澄清。用返回的 skill 代替 topic，mode 可用提示、讲解、复测、核对。核对加 task 题号。检索或自编题先独立解，再用 mode 验选，evidence 的 necessary、complete、solved、inScope、assessable 分别表示必须使用目标步骤、材料完整、独立验解、已学、可判读，均为真才计。复测 history 每项含 task、day、result、hints、cued，受助如实填，重做不算独立。只有跨日新题独立迁移才支持阶段掌握。听力文字只练策略。经双方同意才用交接模式加 consent true，转述 skill 和 seen 给另一端复测。授权档案按下文 record 使用 f- 技能和对应题号。plan 仅同意后可用 block 调整连续分钟。

@@ -1,6 +1,22 @@
 # 李涉川家庭教育skill
 
-## 广州初三全科学伴 0.2.0
+## 广州学伴 6.1.0 · 初中全科家庭版
+
+**[下载 Windows 完整包（约 75 MB）](https://github.com/totwlint/lsc-education/releases/download/v6.1.0/guangzhou-study-6.1.0-windows.zip)** · [发布说明](https://github.com/totwlint/lsc-education/releases/tag/v6.1.0)
+
+完整解压后，在支持本机工具的 Codex 桌面端分别打开“孩子学习”和“家长复盘”文件夹。普通 ChatGPT 附件不能直接执行本机程序。两个项目分别提供学习、复盘指引，本身不提供账号隔离。无需建档即可试用，长期记录需双方同意和本机授权。
+
+孩子可以说“顶点在范围外怎么办”“换个说法”“今天再练一道”。家庭版包含 70 个专项学习目标及 7,589 道第三方候选题。题目与解答需复核，未验证真实提分效果。整包仅供非商业分享，保留各项目内的开放许可和署名。源码遵循仓库许可，外部材料按各自许可使用。
+
+发布包包含运行库及整理后的教学资料。源码仓库未附维护机采集缓存、家庭数据和测试对话。完整资料回归和重新打包需要维护机快照。没有本地教学快照时请直接下载完整包。
+
+开发者可用 Node.js 24 在仓库根目录运行以下核心测试。
+
+```sh
+undefined
+```
+
+## 历史版本 · 广州初三全科学伴 0.2.0
 
 [下载学生包（无参考答案）](https://github.com/totwlint/lsc-education/releases/download/grade9-v0.2.0/grade9-student.zip) · [下载家长包（含带练提示和参考答案）](https://github.com/totwlint/lsc-education/releases/download/grade9-v0.2.0/grade9-family.zip) · [手机直接复制短指令](grade9/student/03-一条消息启动.txt)
 

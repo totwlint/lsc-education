@@ -1,4 +1,5 @@
 import { number, select } from './common.mjs';
+import { scenarioExtension } from './scenarios.mjs';
 
 // The supplied materials are classroom scenarios, not advice about real cases.
 const events = [
@@ -45,16 +46,32 @@ const art = [
   ['用大小变化表现同样高的路灯向远处延伸','近大远小','把近处的灯画得大些，远处的灯逐渐变小','让所有灯的大小完全一样','让远处的灯比近处更大']
 ];
 
-function situation(topic, seed, level) {
-  const i = (seed + 3) % 4;
+// Avoid reusing the same answer set across four unrelated cases at level 3.
+// Index by the issue in the legacy arrays above so the supplied facts fit it.
+const consultationReview = [
+  ['会上只有经常晚归还书的同学。哪种记录更准确？','注明到会者范围，再核对其他读者的需要和排班','写成所有读者一致同意延长时间','把希望延长的时长直接当成已确定的开放时间'],
+  ['球员赞成改建，附近住户担心噪声。怎样记录有利于下一次协商？','分别列出两方理由和待核实的噪声影响','只记录球员人数，省去居民的顾虑','把担心噪声写成已经发生的超标事实'],
+  ['现有数据只有周末乘客量。要调整工作日早班车，先补什么？','补查工作日早高峰各站候车人数','把周末客流直接当作工作日客流','只增加周末晚班车的调查次数'],
+  ['新饮水点启用后，怎样评估原有的排队问题是否缓解？','比较启用前后相同课间的排队时长','数一数新设备有几个出水口','询问安装人员机器外观是否美观']
+];
+const contestReview = [
+  ['有两段录像，一段只拍到终点。怎样复核？','对照标线检查完整交接过程','按终点冲线先后判断交接位置','由两队支持者各投一次票'],
+  ['赛前约定以实际出手时刻为准。哪项做法最符合规则？','把球离手的画面和终场信号对时','一律用球落入篮筐的时间','只听看台何时开始欢呼'],
+  ['助理记录员发现本班选手的起跳录像也有争议，应该怎么做？','同样提交能看清起跳线的完整片段','只提交对手脚步的录像','只给本班队员增加一次机会'],
+  ['双方已约定裁判可看录像复核，但唯一录像被人挡住了。哪种记录最准确？','说明画面遮挡，无法据此核实落点','把没有拍到界外写成确定界内','把没有拍到界内写成确定界外']
+];
+
+function situation(topic, seed, level, slot, legacy) {
+  const i = (slot + 3) % 4;
   if (topic === 'participation') {
     const [issue, evidence, bias, irrelevant] = participation[i];
     const title = `模拟议事会正在讨论是否${issue}。`;
+    const [review,...reviewOptions]=consultationReview[i];
     const [ask, options] = [
       ['哪种调查更能反映实际需要？',['了解' + evidence, bias, irrelevant]],
       ['已有一组同学提交了支持意见。下一步怎样提高建议的代表性？',
         ['补查' + evidence, '直接用支持者人数代表所有人的意见', '再找几位立场相同的人重复发言']],
-      ['第一次讨论只有支持者到场，怎样形成便于继续协商的纪要？',
+      !legacy?[review,reviewOptions]:['第一次讨论只有支持者到场，怎样形成便于继续协商的纪要？',
         ['标明样本局限，整理理由并列出待核实事项','将到场者一致同意写为全体一致同意','只写结论，省略仍待收集的意见']]
     ][level-1];
     return select(seed, title + ask, options,
@@ -64,11 +81,12 @@ function situation(topic, seed, level) {
   if (topic === 'fairness') {
     const [sport, issue, record, bias, irrelevant] = sports[i];
     const title = `校内${sport}中，双方对“${issue}”意见不同。`;
+    const [review,...reviewOptions]=contestReview[i];
     const [ask, options] = [
       ['哪项证据最直接？',[record,bias,irrelevant]],
       ['赛前约定由裁判按同一标准复核。队长该怎样做？',
         ['按流程说明争议并提交' + record,'由两队人气投票代替复核','请本队自行宣布结果']],
-      ['按赛前公布的办法，双方可提交资料，由裁判统一复核。若本队领先，哪种处理仍体现公平？',
+      !legacy?[review,reviewOptions]:['按赛前公布的办法，双方可提交资料，由裁判统一复核。若本队领先，哪种处理仍体现公平？',
         ['即使对本队不利也按同一办法提交完整记录','只提交有利片段并隐去前后画面','请裁判只对落后的队伍使用复核程序']]
     ][level-1];
     return select(seed, title + ask, options,
@@ -89,12 +107,43 @@ function situation(topic, seed, level) {
     '先忽略个人喜好，根据创作目标判断。');
 }
 
-export function subjectProblem({topic, difficulty: level, seed: s}) {
+const extraWebs = [
+  // One food source shared by two predators. All relationships used in the
+  // question are printed, including the routes unaffected by a local absence.
+  ['水稻','稻飞虱','蜘蛛','蛙','蛇'],
+  ['浮游植物','水蚤','小鱼','虾','大鱼'],
+  ['草','田鼠','蛇','猫头鹰','鹰'],
+  ['菜叶','菜青虫','食虫鸟','螳螂','蛇'],
+  ['树叶','毛毛虫','山雀','杜鹃鸟','鹰'],
+  ['苹果树','蚜虫','瓢虫','草蛉幼虫','食虫鸟']
+];
+
+function webExtension(seed,level){
+  const [plant,food,left,right,top]=extraWebs[seed%10-4];
+  const chain=[plant,food,left,top].join(' → ');
+  const stem='只根据这个简化食物网答题，箭头由被吃者指向取食者。\n'+
+    chain+'\n'+[plant,food,right].join(' → ')+'\n';
+  const [ask,options]=[
+    [right+'直接取食哪一种生物？',[food,plant,left]],
+    ['谁与'+left+'直接争夺同一种食物？',[right,food,top]],
+    ['若'+right+'暂时消失，哪一条从生产者到'+top+'的完整路径仍然存在？',
+      [chain,[plant,left,top].join(' → '),[plant,food,top].join(' → ')]]
+  ][level-1];
+  return select(seed,stem+ask,options,
+    ['读清箭头方向，再沿每一条路径找直接相邻的生物。','只使用图中给出的箭头，核对每一步的食物来源。'],
+    '检查是否跳过了一段取食关系。');
+}
+
+export function subjectProblem({topic, difficulty: level, seed: s, id}) {
+  const legacy=id?.startsWith('p1:');
   switch (topic) {
     case 'timeline': return timeline(s, level);
     case 'participation':
     case 'fairness':
-    case 'composition': return situation(topic, s, level);
+    case 'composition': {
+      const slot=legacy?s%4:s%10;
+      return slot<4?situation(topic,s,level,slot,legacy):scenarioExtension(topic,s,level);
+    }
     case 'ohm': {
       const r = 2 + s % 9, i = 1 + (s * 7) % 4, u = r * i;
       const questions = [
@@ -111,8 +160,10 @@ export function subjectProblem({topic, difficulty: level, seed: s}) {
     case 'atoms': {
       const [formula, atom, count, total] = [
         ['H₂O','氢',2,3],['CO₂','氧',2,3],['NH₃','氢',3,4],['CH₄','氢',4,5],
-        ['C₂H₆','氢',6,8],['C₆H₁₂O₆','氧',6,24]
-      ][s % 6];
+        ['C₂H₆','氢',6,8],['C₆H₁₂O₆','氧',6,24],['N₂','氮',2,2],
+        ['CO','氧',1,2],['H₂O₂','氢',2,4],['C₂H₅OH','氢',6,9],
+        ['C₃H₈','碳',3,11],['CH₃COOH','氧',2,8]
+      ][s % (legacy?6:12)];
       const copies = level === 1 ? 1 : 2 + (s * 7) % 5;
       const ask = level === 3 ? '各元素的原子总数是多少个' : '一共有多少个' + atom + '原子';
       return number(`只读化学式。${copies} 个 ${formula} 分子中，${ask}？`,(level === 3 ? total : count) * copies,
@@ -132,10 +183,11 @@ export function subjectProblem({topic, difficulty: level, seed: s}) {
         '检查图上长度、实地长度和单位的关系。', level === 1 ? '千米' : '厘米');
     }
     case 'ecology': {
+      if(!legacy && s%10>=4)return webExtension(s,level);
       const [producer,prey,other,predator,top] = [
         ['草','蝗虫','毛毛虫','食虫鸟','鹰'],['小麦','蚜虫','麦叶蜂幼虫','食虫鸟','鹰'],
         ['水草','螺','植食性小鱼','肉食性大鱼','水鸟'],['白菜','菜青虫','蝗虫','蛙','蛇']
-      ][s % 4];
+      ][legacy?s%4:s%10];
       const intro = `简化食物网中，箭头由被吃者指向取食者。只考虑以下两条路径。\n${producer} → ${prey} → ${predator} → ${top}\n${producer} → ${other} → ${predator} → ${top}\n`;
       const [ask,options] = [
         ['谁直接取食' + prey + '？',[predator,producer,top]],

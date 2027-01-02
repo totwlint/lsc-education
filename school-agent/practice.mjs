@@ -53,12 +53,12 @@ function integer(value, min, max, label) {
 
 export function listTopics({ grade, subject } = {}) {
   if (grade !== undefined) grade = integer(grade, 1, 9, '年级');
-  if (subject !== undefined && !subjects.includes(subject)) throw new RangeError('可选学科有数学、语文、英语。');
+  if (subject !== undefined && !subjects.includes(subject)) throw new RangeError('请用 topics 查看可选学科。');
   return catalogue.filter(t => (grade === undefined || t.grades.includes(grade)) &&
     (subject === undefined || t.subject === subject)).map(t => ({ ...t, grades: [...t.grades] }));
 }
 
-function build({ grade, subject, topic, difficulty = 1, seed = 1 } = {}) {
+function build({ id: sourceId, grade, subject, topic, difficulty = 1, seed = 1 } = {}) {
   grade = integer(grade, 1, 9, '年级');
   difficulty = integer(difficulty, 1, 3, '难度');
   seed = integer(seed, 0, maxSeed, '种子');
@@ -69,9 +69,11 @@ function build({ grade, subject, topic, difficulty = 1, seed = 1 } = {}) {
   const options = { grade, subject: spec.subject, topic, difficulty, seed };
   const generate = spec.subject === '数学' ? mathProblem :
     ['语文', '英语'].includes(spec.subject) ? languageProblem : subjectProblem;
-  const problem = generate(options);
+  const version = typeof sourceId === 'string' && sourceId.startsWith('p1:') ? 'p1' : 'p2';
+  const id = `${version}:${grade}:${topic}:${difficulty}:${seed}`;
+  const problem = generate({ ...options, id });
   const publicQuestion = {
-    id: `p1:${grade}:${topic}:${difficulty}:${seed}`, ...options, name: spec.name,
+    id, ...options, name: spec.name,
     memoryTopic: spec.memoryTopic, prompt: problem.prompt, unit: problem.unit ?? '',
     maxHints: problem.hints.length
   };
@@ -79,6 +81,11 @@ function build({ grade, subject, topic, difficulty = 1, seed = 1 } = {}) {
 }
 
 export function createQuestion(options) { return build(options).publicQuestion; }
+
+// Shuffling the same choices does not give the student a new question.
+export function questionStem(question) {
+  return question.prompt.split('\nA. ')[0].replace(/\s/g,'');
+}
 
 function recover(question) {
   const { publicQuestion, problem } = build(question);
@@ -92,7 +99,7 @@ export function nextQuestion(question) {
   recover(question);
   for (let step = 1; step <= 20; step++) {
     const next = createQuestion({ ...question, seed: (question.seed + step) % (maxSeed + 1) });
-    if (next.prompt !== question.prompt) return next;
+    if (questionStem(next) !== questionStem(question)) return next;
   }
   throw new Error('暂时没有合适的新题。');
 }
@@ -100,6 +107,17 @@ export function nextQuestion(question) {
 export function getHint(question, level = 1) {
   const { hints } = recover(question);
   return hints[integer(level, 1, hints.length, '提示级别') - 1];
+}
+
+// Only for an explicit explanation request in the local drill. Never put in publicQuestion.
+export function explainQuestion(question) {
+  const p=recover(question);
+  const answer=p.choices?p.choices[p.correctIndex]:
+    (p.denominator===1?String(p.numerator):p.numerator+'/'+p.denominator)+(p.unit||'');
+  const relation=question.topic==='quadratic'&&question.difficulty===1 ?
+    '对称轴经过顶点。把 x 换成 '+answer+'，括号内刚好等于 0，所以对称轴是 x = '+answer+'。':
+    p.hints.join(' ')+' 这道题的参考结果是 '+answer+'。';
+  return relation;
 }
 
 function normalize(value) {
@@ -158,6 +176,40 @@ export function checkAnswer(question, input) {
   if (same(p.numerator, p.denominator)) return reply('correct', '这次的数值算对了。');
   const clue = p.traps?.find(([v]) => same(v))?.[1];
   return reply('incorrect', clue ?? p.retry);
+}
+
+// The literal parser above is the boundary for callers supplying a structured
+// answer. The conversational entry point only removes an explicit answer frame.
+// Never search free text for any letter/number that happens to fit a key.
+export function checkSpokenAnswer(question, input) {
+  const direct = checkAnswer(question,input);
+  if (direct.status !== 'invalid' || typeof input !== 'string' || input.length>128) return direct;
+  const phrase = normalize(input).replace(/[!?。]+$/u,'').trim().replace(/吧$/u,'');
+  if (!phrase || /[\r\n]/u.test(phrase)) return direct;
+  const choice = question.prompt.includes('\nA. ');
+  const exact = text => {
+    let s=text.trim().replace(/^(?:这题|这一题|本题)\s*/u,'')
+      .replace(/^(?:我的答案是|答案是|我觉得是|我认为是|应该是|我填的是|我填|我答|我写的是|我写|我算出来是|我算的是|我算出|结果是|等于)\s*[:：]?\s*/u,'');
+    if (choice) {
+      s=s.replace(/^(?:我选的是|我选择|我选|应该选|选项是|选择|选)\s*[:：]?\s*/u,'')
+        .replace(/^([abc])\s*(?:选项|项)$/u,'$1');
+    }
+    return checkAnswer(question,s);
+  };
+  const answer=exact(phrase);
+  if(answer.status!=='invalid')return answer;
+  // One explicit self-correction in a turn counts as one final attempt. Both
+  // sides must parse, so a multi-answer, quoted narrative or expression is not
+  // turned into a guess. A bare revision is also useful after earlier feedback.
+  const pieces=phrase.replace(/^(?:这题|这一题|本题)\s*/u,'').split(/\s*[,，。]\s*/u);
+  if (pieces.length>3 || pieces.some(x=>!x)) return direct;
+  const final=pieces.pop();
+  const retracted=/^(?:不对|我?(?:说|写|选|算)错了)$/u.test(pieces.at(-1));
+  if(retracted)pieces.pop();
+  if(pieces.length>1 || (pieces.length && exact(pieces[0]).status==='invalid'))return direct;
+  const revised=/^(?:我(?:想|要)?)?(?:把答案|答案)?(?:改成|改为|改选|更正为|更正成|改答案为|改答案成|更正[:：])\s*(.+)$/u.exec(final);
+  if(revised)return exact(revised[1]);
+  return retracted?exact(final):direct;
 }
 
 function cli([action, ...args]) {

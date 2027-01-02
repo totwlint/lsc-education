@@ -1,0 +1,15 @@
+{"id":"E01","rule":"R22","area":"南沙区","period":"2027春","action":"转学预约现场审核","start":"2026-12-10","end":"2026-12-25","notes":"仅工作日，逾期不予受理","source":"T09","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E02","rule":"R23","area":"从化区","period":"2027春","action":"申请下一学期转学","start":"2027-01-11","end":"2027-01-22","notes":"时段内具体受理按教育指导中心安排","source":"T10","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E03","rule":"R23","area":"从化区","period":"2027秋","action":"申请下一学期转学","start":"2027-06-28","end":"2027-07-10","notes":"时段内具体受理按教育指导中心安排","source":"T10","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E04","rule":"R31","area":"广州市","period":"2027中考","action":"非本市户籍应届生拟报名额分配的入户或政策性照顾申报","start":null,"end":"2027-04-30","notes":"截止点，开始时间未建模","source":"Z05","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E05","rule":"R31","area":"广州市","period":"2027中考","action":"相关居住证明有效性核对","start":null,"end":"2027-04-30","notes":"核验日，非报名截止日","source":"Z05","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E06","rule":"R36","area":"广东省","period":"2027第一次","action":"普通高中合格考报名","start":"2026-11-13","end":"2026-11-18","notes":"只覆盖常规公告","source":"H04_01","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E07","rule":"R36","area":"广东省","period":"2027第一次","action":"普通高中合格考考试","start":"2027-01-07","end":"2027-01-09","notes":"以准考证和变更通知为准","source":"H04_01","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E08","rule":"R37","area":"广东省","period":"2027高考","action":"注册和网报","start":"2026-11-01","end":"2026-11-10","notes":"普通高考常规批，市可细化","source":"H06","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E09","rule":"R37","area":"广东省","period":"2027高考","action":"确认报名","start":"2026-11-06","end":"2026-11-10","notes":"普通高考常规批，市可细化","source":"H06","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E10","rule":"R39","area":"广州市","period":"2026-27学年","action":"义务教育寒假开始","start":"2027-01-23","end":null,"notes":"校历节点","source":"G08_01","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E11","rule":"R39","area":"广州市","period":"2026-27学年","action":"普通高中寒假开始","start":"2027-01-30","end":null,"notes":"校历节点","source":"G08_01","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E12","rule":"R39","area":"广州市","period":"2026-27学年","action":"义务教育和普高春季开学","start":"2027-02-22","end":null,"notes":"校历节点","source":"G08_01","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E13","rule":"R39","area":"广州市","period":"2026-27学年","action":"义务教育暑假开始","start":"2027-07-10","end":null,"notes":"校历节点","source":"G08_01","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E14","rule":"R39","area":"广州市","period":"2026-27学年","action":"普通高中暑假开始","start":"2027-07-17","end":null,"notes":"校历节点","source":"G08_01","zone":"Asia/Shanghai","as_of":"2027-01-01"}
+{"id":"E15","rule":"R09","area":"广州市","period":"2026秋","action":"公办小学网上报名","start":"2026-05-07","end":"2026-05-11","notes":"历史样本，9:00至21:30，禁止跨年复制","source":"G03","zone":"Asia/Shanghai","as_of":"2027-01-01"}

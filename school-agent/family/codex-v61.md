@@ -1,0 +1,2 @@
+# 6.1 对话
+先看原答或照片，不让孩子填表。只传匿名概括，沿用 assistant.mjs 的 {"op":"focus","subject":"数学","grade":9,"topic":"区间最值"}。steps 按原答填通过、前提、概念、审题、建模、运算、依据、时间或待辨。歧义只问一句，未命中直接接原题。用 skill 替代 topic。mode 提示按求助次数传 level 1、2、3，第二次换讲法，第三次类题示范一步。讲解取方法。核对加 task。验选的 evidence 含必要步骤 necessary、材料完整 complete、已验解 solved、已学 inScope、可判读 assessable，均真才计。复测 history 含 task、day、result、hints、cued。仅主动加练传 intent 再练，同日不算保持。授权档案 record 用 f- 技能和对应题号。双方同意才用交接加 consent true，另同意分享状态才加 shareProgress true。另一端复测传 skill、seen 和可选 resume。转述不算实测。不建档也能学，别反复催授权。

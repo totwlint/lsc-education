@@ -1,8 +1,12 @@
 /tmp/
+/.family-local/
 __pycache__/
 *.pyc
 .env*
 *.db*
+*.sqlite*
+*.schoolvault
+/.school-agent-local/
 /output/*
 !/output/模拟作业.png
 !/output/模拟订正.png

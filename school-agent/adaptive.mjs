@@ -1,6 +1,6 @@
 // One call per turn. Only anonymous categories, no transcript or persistent state.
 import { plan } from './plan.mjs';
-import { createQuestion } from './practice.mjs';
+import { createQuestion,questionStem } from './practice.mjs';
 
 function requireValid(ok) {
   if (!ok) throw new RangeError('请核对匿名目标、证据类别和时间。');
@@ -116,6 +116,14 @@ export function recommend(input={}) {
   if(!pending.length)return {actions,steps:[],used:0,notice:'无需安排额外练习。'};
   const tasks=pending.map(({subject,kind,minutes,urgent})=>({subject,kind,minutes,urgent,whole:true}));
   const budget=minutes??tasks[0].minutes;
+  // Preserve the urgent goal when only a less urgent step would fit. A micro step never
+  // counts as completion of a full exercise. Keep the original duration in unfinished.
+  if(tasks[0].urgent&&tasks[0].minutes>budget&&!tasks.some(t=>t.urgent&&t.minutes<=budget)){
+    return {minutes:budget,used:0,unused:budget,steps:[],actions,
+      unfinished:tasks.map((t,i)=>({...t,id:pending[i].id})),
+      micro:{id:pending[0].id,minutes:Math.min(2,budget),instruction:'先处理临近截止任务的一个小步骤，不能拆时先确认期限。'},
+      notice:'整项放不下。先看临近截止的一步，不计整题完成。'};
+  }
   const result=plan(budget,tasks);
   const link=s=>s.id?{...s,id:pending[s.id-1].id}:s;
   return {...result,actions,steps:result.steps.map(link),unfinished:result.unfinished.map(link),
@@ -131,10 +139,10 @@ export function practiceFor(result,{grade,topic,difficulty,seed=1,seen=[]}={}) {
   if(current.type==='迁移验证'||!topic||!grade||!difficulty)return draft;
   requireValid(Array.isArray(seen)&&seen.length<=100&&[seed,...seen].every(s=>integer(s,0,2147483647)));
   const create=s=>createQuestion({grade,topic,difficulty,seed:s,subject:current.subject});
-  const used=new Set(seen.map(s=>create(s).prompt));
+  const used=new Set(seen.map(s=>questionStem(create(s))));
   for(let i=0;i<=20;i++){
     const question=create((seed+i)%2147483648);
-    if(!used.has(question.prompt))return {mode:'同一技能练习',question};
+    if(!used.has(questionStem(question)))return {mode:'同一技能练习',question};
   }
   return draft;
 }
